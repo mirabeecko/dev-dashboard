@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Dashboard — Přehled projektů</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📁 Dev Dashboard</h1>
+            <p>Přehled projektů a toho, co ještě zbývá dodělat</p>
+        </header>
+
+        <div class="toolbar">
+            <input type="text" id="search" placeholder="🔍 Hledat projekt...">
+            <select id="filter">
+                <option value="all">Všechny projekty</option>
+                <option value="active">S nedokončenými úkoly</option>
+                <option value="done">Dokončené (bez úkolů)</option>
+            </select>
+            <select id="tagFilter">
+                <option value="all">Všechny štítky</option>
+                <option value="webdo24.cz">webdo24.cz</option>
+                <option value="ninja-tyden.webdo24.cz">ninja-tyden.webdo24.cz</option>
+                <option value="sheskates.cz">sheskates.cz</option>
+                <option value="ANALYTICS">ANALYTICS</option>
+                <option value="checklist">Checklist</option>
+            </select>
+            <button id="exportBtn" class="btn-secondary">📥 Export dat</button>
+            <button id="addProjectBtn" class="btn-primary">+ Přidat projekt</button>
+        </div>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+
+    <!-- Chat Toggle -->
+    <button class="chat-toggle" id="chatToggle" title="Otevřít Agent Chat">🤖</button>
+
+    <!-- Chat Panel -->
+    <div class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+            <div class="chat-header-title">
+                <span class="chat-status" id="chatStatus"></span>
+                <span>Agent Chat</span>
+            </div>
+            <div class="chat-header-actions">
+                <button class="btn-icon" id="chatCopyAll" title="Kopírovat celý chat">📋</button>
+                <button class="btn-icon" id="chatClear" title="Smazat historii">🗑</button>
+                <button class="btn-icon" id="chatClose" title="Zavřít">✕</button>
+            </div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-empty">
+                <strong>👋 Napiš agentovi příkaz</strong>
+                Zprávy se ukládají do <code>.commands.json</code>.<br>
+                Agent odpoví do <code>.responses.json</code>.<br><br>
+                <span class="chat-badge file" id="serverBadge">🔄 Kontroluji server…</span>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <div class="chat-input-row">
+                <textarea id="chatInput" placeholder="Napiš příkaz pro agenta… (Ctrl+Enter = odeslat)" rows="2"></textarea>
+            </div>
+            <div class="chat-input-actions">
+                <div class="left">
+                    <button class="btn-ghost" id="chatCopyLast" title="Kopírovat poslední příkaz do schránky">📋 Poslední</button>
+                </div>
+                <div class="right">
+                    <button class="btn-secondary" id="chatSend">Odeslat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Přidat projekt -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <h2>Nový projekt</h2>
+            <input type="text" id="newProjectName" placeholder="Název projektu">
+            <input type="text" id="newProjectTags" placeholder="Štítky oddělené čárkou (např. web, marketing)">
+            <div class="modal-actions">
+                <button id="cancelProject" class="btn-secondary">Zrušit</button>
+                <button id="saveProject" class="btn-primary">Uložit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Import dat -->
+    <div class="modal" id="importModal">
+        <div class="modal-content">
+            <h2>Import / Záloha dat</h2>
+            <textarea id="importData" placeholder="Vlož JSON data..."></textarea>
+            <div class="modal-actions">
+                <button id="cancelImport" class="btn-secondary">Zrušit</button>
+                <button id="doImport" class="btn-primary">Importovat</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
